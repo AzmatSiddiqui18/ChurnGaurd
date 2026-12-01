@@ -6,7 +6,7 @@
 
 <div align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-0f766e?style=for-the-badge&logo=vercel)](https://churn-gaurd-psi.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Production_Deployment-Open-0f766e?style=for-the-badge&logo=vercel)](https://churn-gaurd-psi.vercel.app)
 
 </div>
 
