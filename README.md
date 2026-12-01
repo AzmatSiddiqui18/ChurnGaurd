@@ -3,6 +3,8 @@
 <img src="./assets/churngaurd-banner.svg" alt="ChurnGaurd project banner" width="100%"/>
 
 </div>
+> **Access note:** this production deployment currently uses Vercel team SSO protection. Visitors outside the team may be asked to sign in.
+
 
 <div align="center">
 
