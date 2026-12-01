@@ -1,150 +1,92 @@
-# ChurnGaurd — Customer Churn Prediction & Risk Analysis
+<div align="center">
 
-A Flask web application that estimates customer churn risk from service, contract and billing attributes. The model is a scikit-learn Logistic Regression pipeline trained on the IBM Telco Customer Churn dataset.
+# ChurnGaurd
 
-The application returns a churn probability, a threshold-based risk category and a prediction label. It also exposes the saved evaluation metrics for inspection.
+**Customer churn scoring with a Flask interface and a saved scikit-learn pipeline.**
 
-## Application
+[![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://python.org/) [![Flask](https://img.shields.io/badge/Flask-App-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/) [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
-### Dashboard
-![ChurnGaurd dashboard](./static/screenshots/homepage.png)
+<img src="https://skillicons.dev/icons?i=python,flask,sklearn,html,css,js" alt="Python, Flask, scikit-learn, HTML, CSS and JavaScript" />
 
-### Prediction result
-![ChurnGaurd prediction result](./static/screenshots/prediction.png)
+</div>
 
-## Model and dataset
+## Screenshots
 
-- Dataset: IBM Telco Customer Churn
-- Records after cleaning: 7,032
-- Training records: 5,625
-- Test records: 1,407
-- Target: churn label
-- Model: Logistic Regression with class weighting
-- Evaluation: stratified 80/20 train/test split
+| Dashboard | Prediction |
+|---|---|
+| ![Dashboard](./static/screenshots/homepage.png) | ![Prediction result](./static/screenshots/prediction.png) |
 
-The preprocessing pipeline converts total charges to numeric values, one-hot encodes categorical columns and standardizes numerical columns using a scikit-learn ColumnTransformer/Pipeline.
+## Model
 
-### Measured evaluation
+- **Dataset:** IBM Telco Customer Churn
+- **Rows after cleaning:** 7,032
+- **Model:** class-weighted Logistic Regression
+- **Preprocessing:** ColumnTransformer, one-hot encoding and numeric scaling
 
-Values below are read from the committed `model/metrics.json` artifact:
+### Saved evaluation
 
-| Metric | Result |
+| Metric | Score |
 |---|---:|
 | Accuracy | 0.7306 |
 | Precision | 0.4958 |
 | Recall | 0.7861 |
-| F1 score | 0.6081 |
+| F1 | 0.6081 |
 | ROC-AUC | 0.8425 |
 
-The model favours recall over precision at the saved decision threshold. That means it identifies a larger share of churners but also produces false positives. A churn score is a prioritization signal, not a guarantee that a customer will leave.
-
-## Prediction flow
-
-```text
-Customer profile form
-        |
-        v
-POST /predict
-        |
-        v
-Flask application
-        |
-        v
-Saved preprocessing + Logistic Regression pipeline
-        |
-        v
-predict_proba()
-        |
-        +--> Churn probability
-        +--> Risk band
-        +--> Prediction label
-        |
-        v
-Browser result and risk visualization
-```
+The saved threshold favours recall over precision, so false positives are expected. A score is a prioritization signal, not a prediction guarantee.
 
 ## API
 
-| Method | Endpoint | Purpose |
+| Method | Route | Purpose |
 |---|---|---|
-| GET | `/` | Serve the application |
-| GET | `/metrics` | Return saved evaluation metrics |
-| POST | `/predict` | Return churn prediction for a customer profile |
-
-## Stack
-
-- Python
-- Flask
-- scikit-learn
-- Pandas and NumPy
-- Joblib
-- HTML, CSS and JavaScript
+| GET | / | Application |
+| GET | /metrics | Evaluation metrics |
+| POST | /predict | Churn probability and risk band |
 
 ## Run locally
 
-### Requirements
-
-- Python version compatible with the pinned dependencies
-- pip
-
-```bash
+~~~bash
 git clone https://github.com/AzmatSiddiqui18/ChurnGaurd.git
 cd ChurnGaurd
 python -m venv .venv
-```
+~~~
 
-Activate the environment:
+Windows:
 
-```powershell
+~~~powershell
 .venv\Scripts\Activate.ps1
-```
-
-Or on Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Install and run:
-
-```bash
 pip install -r requirements.txt
 python app.py
-```
+~~~
 
-Open `http://127.0.0.1:5000`.
+Linux/macOS:
 
-## Retrain the model
+~~~bash
+source .venv/bin/activate
+pip install -r requirements.txt
+python app.py
+~~~
 
-```bash
+Open http://127.0.0.1:5000.
+
+## Retrain
+
+~~~bash
 python train_model.py
-```
+~~~
 
-The training script loads and cleans the dataset, fits the preprocessing/model pipeline, evaluates it on a held-out test set and writes the trained artifact and metrics.
+## Files
 
-## Repository map
-
-```text
+~~~text
 .
 ├── app.py
 ├── train_model.py
 ├── requirements.txt
-├── data/
-│   └── WA_Fn-UseC_-Telco-Customer-Churn.csv
-├── model/
-│   ├── churn_model.joblib
-│   └── metrics.json
+├── data/       # IBM Telco churn dataset
+├── model/      # Saved pipeline and metrics
 ├── templates/
-│   └── index.html
 └── static/
-    ├── style.css
-    ├── script.js
     └── screenshots/
-```
+~~~
 
-## Engineering notes
-
-- Preprocessing is packaged with the model so inference applies the same transformations as training.
-- The held-out evaluation metrics are stored as an artifact and should be regenerated after model or data changes.
-- Threshold selection affects precision/recall trade-offs and should be chosen against the business cost of missed churners versus unnecessary retention outreach.
-- The dataset is a public benchmark dataset; performance on it does not establish performance on a real company's customer base.
+**Deployment:** this is a Flask/Python server, not a static Vercel site. Use a Python application host or container platform for the full app.
