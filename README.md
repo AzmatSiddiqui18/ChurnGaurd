@@ -18,7 +18,7 @@
 
 **Customer churn scoring with a Flask interface and a saved scikit-learn pipeline.**
 
-[![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)](https://python.org/) [![Flask](https://img.shields.io/badge/Flask-App-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/) [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Python](https://img.shields.io/badge/Python-3.14_tested-3776AB?logo=python&logoColor=white)](https://python.org/) [![Flask](https://img.shields.io/badge/Flask-App-000000?logo=flask&logoColor=white)](https://flask.palletsprojects.com/) [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
 
 <img src="https://skillicons.dev/icons?i=python,flask,sklearn,html,css,js" alt="Python, Flask, scikit-learn, HTML, CSS and JavaScript" />
 
@@ -28,7 +28,9 @@
 
 | Dashboard | Prediction |
 |---|---|
-| ![Dashboard](./static/screenshots/homepage.png) | ![Prediction result](./static/screenshots/prediction.png) |
+| ![Dashboard](./screenshots/dashboard.png) | ![Prediction result](./screenshots/risk-assessment.png) |
+
+Both images were captured from a local run. The prediction uses the form's fictional default profile; no customer records were entered.
 
 ## Model
 
@@ -58,6 +60,8 @@ The saved threshold favours recall over precision, so false positives are expect
 | POST | /predict | Churn probability and risk band |
 
 ## Run locally
+
+**Tested with Python 3.14.6.**
 
 ~~~bash
 git clone https://github.com/AzmatSiddiqui18/ChurnGaurd.git
