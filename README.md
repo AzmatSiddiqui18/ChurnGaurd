@@ -1,5 +1,17 @@
 <div align="center">
 
+<img src="./assets/churngaurd-banner.svg" alt="ChurnGaurd project banner" width="100%"/>
+
+</div>
+
+<div align="center">
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Open-0f766e?style=for-the-badge&logo=vercel)](https://churn-gaurd-psi.vercel.app)
+
+</div>
+
+<div align="center">
+
 # ChurnGaurd
 
 **Customer churn scoring with a Flask interface and a saved scikit-learn pipeline.**
